@@ -1,0 +1,6 @@
+{
+  "name": "SpendWise Pakistan",
+  "description": "AI-powered personal and household money management assistant for Pakistan in PKR.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

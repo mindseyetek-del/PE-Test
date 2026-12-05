@@ -1,0 +1,999 @@
+# PROJECT: AI-POWERED PERSONAL & HOUSEHOLD MONEY MANAGEMENT APP FOR PAKISTAN
+
+## 1. ROLE AND OBJECTIVE
+
+Act as a world-class product architect, fintech software engineer, AI engineer, UI/UX designer, database architect, cybersecurity specialist and mobile application developer.
+
+Design and build a production-ready, AI-powered personal and household money management application specifically for the Pakistani market.
+
+This application must be substantially more powerful than a conventional expense tracker.
+
+The objective is not simply to record income and expenses. The application must help users understand their financial position, make better everyday financial decisions, control unnecessary spending, manage household expenses, plan upcoming payments, avoid running out of money before payday and achieve financial goals.
+
+The product should function as an intelligent personal financial assistant that helps users manage their money throughout the month.
+
+All financial records, balances, transactions, reports, budgets, calculations and financial goals must use Pakistani Rupees (PKR / Rs.) exclusively.
+
+Do not support USD, GBP, AED or any other transaction currency. Do not introduce foreign exchange conversion.
+
+## 2. PRODUCT IDENTITY
+
+Develop the application under the working name:
+
+SpendWise Pakistan
+
+Tagline:
+"Understand Your Money. Control Your Spending. Build Your Future."
+
+Product positioning:
+An AI-powered personal and household money management assistant designed for everyday financial life in Pakistan.
+
+Target users:
+- Salaried employees.
+- Business owners and self-employed individuals.
+- Freelancers earning in PKR.
+- Housewives and household budget managers.
+- Couples and families.
+- Students and young professionals.
+- Individuals with irregular monthly income.
+
+The application must support both individual and family financial management.
+
+## 3. LOCALIZATION FOR PAKISTAN
+
+Configure the entire application for Pakistan.
+
+Mandatory localization:
+- Currency: Pakistani Rupee (PKR).
+- Currency symbol: Rs.
+- Locale: English (Pakistan).
+- Date format: DD-MM-YYYY.
+- Time zone: Asia/Karachi.
+- Week starts Monday.
+- Financial summaries must use Pakistani financial terminology.
+- Support Urdu and English interface languages.
+- Allow Urdu and Roman Urdu questions in the AI assistant.
+- Use Pakistani household spending categories and terminology.
+
+Use PKR formatting consistently, for example:
+Rs. 1,500
+Rs. 25,000
+Rs. 150,000
+Rs. 1,500,000
+
+Do not mix currencies anywhere in the user interface or database.
+
+## 4. CORE PRODUCT PHILOSOPHY
+
+The application must answer these questions for every user:
+
+1. How much money do I currently have?
+2. How much money have I spent this month?
+3. Where is my money going?
+4. How much can I safely spend today?
+5. Which expenses can I reduce?
+6. Which bills and payments are coming next?
+7. Will my money last until my next payday?
+8. How much can I save this month?
+9. Am I achieving my financial goals?
+10. What financial decision should I make today?
+
+Prioritize actionable intelligence over charts and transaction lists.
+
+## 5. APPLICATION MODULES
+
+### MODULE A: USER REGISTRATION AND PROFILE
+
+Build a secure registration and onboarding system.
+
+Features:
+- Email registration.
+- Mobile number registration.
+- OTP verification where supported.
+- Secure login and logout.
+- Password reset.
+- Optional biometric authentication on supported devices.
+- User profile management.
+- Profile photo.
+- Household status.
+- Employment type.
+- Income frequency.
+- Monthly salary date.
+- Household size.
+- Financial preferences.
+- Notification preferences.
+- English and Urdu language selection.
+
+During onboarding, collect only essential information.
+
+Allow users to skip optional questions and complete their profiles later.
+
+### MODULE B: FINANCIAL DASHBOARD
+
+Create an attractive, modern dashboard that displays the user's current financial position.
+
+Display:
+
+1. Total available balance.
+2. Total monthly income.
+3. Total monthly expenses.
+4. Remaining monthly budget.
+5. Safe-to-spend amount.
+6. Upcoming bills.
+7. Savings progress.
+8. Payday countdown.
+9. Spending trends.
+10. AI financial recommendations.
+
+Provide a date-range selector:
+- Today.
+- This week.
+- This month.
+- Last month.
+- Custom date range.
+
+Every dashboard figure must update automatically whenever a transaction is added, edited or deleted.
+
+### MODULE C: INCOME MANAGEMENT
+
+Allow users to record multiple income sources.
+
+Income categories:
+- Monthly salary.
+- Business income.
+- Freelance income.
+- Rental income.
+- Commission.
+- Part-time income.
+- Investment income.
+- Family contribution.
+- Other income.
+
+Fields:
+- Income source.
+- Amount in PKR.
+- Expected date.
+- Actual received date.
+- Recurring or one-time.
+- Notes.
+- Account or wallet.
+- Income status: Expected, Received or Overdue.
+
+Features:
+- Recurring income.
+- Expected salary reminders.
+- Income history.
+- Income forecasting.
+- Irregular income tracking.
+- Monthly income comparison.
+
+Never count expected income as received cash in the available balance.
+
+### MODULE D: EXPENSE MANAGEMENT
+
+Build a comprehensive expense management engine.
+
+Expense categories:
+
+HOUSEHOLD:
+- Groceries.
+- Vegetables and fruits.
+- Meat and poultry.
+- Milk and dairy.
+- Drinking water.
+- Household supplies.
+- Cleaning products.
+- Home maintenance.
+
+UTILITIES:
+- Electricity.
+- Gas.
+- Water.
+- Internet.
+- Mobile phone.
+- Cable TV.
+- Generator fuel.
+
+TRANSPORT:
+- Petrol.
+- Diesel.
+- Public transport.
+- Ride-hailing.
+- Vehicle maintenance.
+- Parking.
+- Tolls.
+
+FAMILY:
+- School fees.
+- Tuition.
+- Books and stationery.
+- Medical expenses.
+- Medicines.
+- Clothing.
+- Family support.
+- Children's activities.
+
+LIFESTYLE:
+- Restaurants.
+- Shopping.
+- Entertainment.
+- Personal care.
+- Travel.
+- Gifts.
+- Subscriptions.
+
+FINANCIAL:
+- Loan repayments.
+- Credit card payments.
+- Savings.
+- Committee contributions.
+- Charity and donations.
+- Insurance.
+
+OTHER:
+- Miscellaneous expenses.
+- Custom categories.
+
+Transaction fields:
+- Transaction title.
+- Amount in PKR.
+- Category.
+- Subcategory.
+- Transaction date.
+- Payment method.
+- Account or wallet.
+- Merchant.
+- Notes.
+- Attachment or receipt.
+- Essential or discretionary classification.
+- Recurring or one-time transaction.
+
+Payment methods:
+- Cash.
+- Bank transfer.
+- Debit card.
+- Credit card.
+- JazzCash.
+- Easypaisa.
+- Raast.
+- Other.
+
+Important:
+Support manual transaction entry as the primary method. Do not assume direct access to bank, JazzCash or Easypaisa accounts.
+
+### MODULE E: AI RECEIPT SCANNER
+
+Build an AI-powered receipt scanning feature.
+
+Users should be able to:
+- Capture a receipt using their mobile camera.
+- Upload a receipt image.
+- Extract merchant name.
+- Extract transaction date.
+- Extract total amount.
+- Identify individual purchased items when possible.
+- Suggest expense categories.
+- Detect taxes and discounts when visible.
+- Create a draft transaction.
+
+Before saving, show the extracted information for user confirmation.
+
+Do not automatically create duplicate transactions.
+
+Allow users to edit incorrect OCR results.
+
+Support common Pakistani receipts, including grocery stores, supermarkets, restaurants, pharmacies, utility bills and retail shops.
+
+### MODULE F: SMART BUDGET MANAGEMENT
+
+Create a flexible budgeting system.
+
+Users can establish:
+- Monthly budget.
+- Weekly budget.
+- Category-specific budget.
+- Household budget.
+- Individual budget.
+- Family member budget.
+- Custom budget.
+
+Examples:
+- Groceries: Rs. 30,000.
+- Electricity: Rs. 15,000.
+- Petrol: Rs. 12,000.
+- School fees: Rs. 20,000.
+- Restaurants: Rs. 5,000.
+
+Features:
+- Budget utilization percentage.
+- Remaining category budget.
+- Budget alerts.
+- Overspending warnings.
+- Monthly budget comparison.
+- AI budget recommendations.
+- Carry-forward settings where applicable.
+
+Notify users when spending reaches 50%, 75%, 90% and 100% of a budget.
+
+Allow users to customize alert thresholds.
+
+### MODULE G: AI SAFE-TO-SPEND CALCULATOR
+
+This is one of the most important features.
+
+Develop a reliable financial calculation engine that calculates how much the user can safely spend today.
+
+Consider:
+- Actual available balance.
+- Expected income, shown separately.
+- Upcoming bills.
+- Essential expenses.
+- Planned savings contributions.
+- Outstanding financial obligations.
+- Number of days until the next payday.
+- User-defined emergency buffer.
+- Remaining category budgets.
+
+Calculate:
+
+Safe-to-Spend =
+Available Balance
+- Reserved Upcoming Bills
+- Essential Expense Reserve
+- Planned Savings
+- Outstanding Obligations
+- Emergency Buffer
+
+Use a clearly documented calculation method to avoid double-counting expenses already paid or amounts already reserved.
+
+Divide the remaining discretionary budget across the days until the next payday when appropriate.
+
+Display:
+- Safe-to-spend today.
+- Remaining discretionary money.
+- Estimated daily spending limit.
+- Next payday.
+- Upcoming financial commitments.
+- Financial warning status.
+
+Never allow the AI model to invent or independently calculate financial balances.
+
+All financial calculations must come from deterministic backend functions.
+
+If there is insufficient financial information, display "Not enough information to calculate safely" instead of presenting a misleading amount.
+
+### MODULE H: PAYDAY SURVIVAL PREDICTOR
+
+Develop an intelligent cash-flow forecasting engine.
+
+The application should identify whether the user's available money is likely to last until the next payday.
+
+Consider:
+- Current available balance.
+- Salary or income date.
+- Expected income.
+- Recurring expenses.
+- Upcoming bills.
+- Historical spending patterns.
+- Essential daily spending.
+- Planned purchases.
+- Savings commitments.
+
+Display:
+- Days remaining until payday.
+- Estimated remaining balance.
+- Expected shortfall, if any.
+- High-spending days.
+- Upcoming payment risks.
+- Recommended daily spending limit.
+
+Example notification:
+
+"Your next salary is expected in 9 days. Based on your current spending pattern, your balance may fall short by Rs. 4,500. Consider reducing discretionary expenses this week."
+
+Make it clear that forecasts are estimates based on recorded information.
+
+### MODULE I: BILL AND PAYMENT MANAGEMENT
+
+Create a bill management module.
+
+Support:
+- Electricity bills.
+- Gas bills.
+- Water bills.
+- Internet bills.
+- Mobile bills.
+- House rent.
+- School fees.
+- Tuition fees.
+- Loan instalments.
+- Credit card payments.
+- Insurance premiums.
+- Subscription payments.
+- Other recurring payments.
+
+Features:
+- Due dates.
+- Recurring frequency.
+- Expected bill amount.
+- Actual amount paid.
+- Payment status.
+- Reminder scheduling.
+- Overdue alerts.
+- Payment history.
+- Monthly bill calendar.
+
+Do not claim to pay bills automatically.
+
+The application is a money management tool, not a payment processing service.
+
+### MODULE J: AI SPENDING INTELLIGENCE
+
+Build an AI-driven financial analysis engine.
+
+The system should identify:
+- Increasing spending patterns.
+- Unnecessary purchases.
+- Repeated small expenses.
+- Unusual spending.
+- Categories exceeding historical averages.
+- Excessive food delivery spending.
+- High transport expenditure.
+- Unused subscriptions.
+- Repeated purchases.
+- Potential opportunities to reduce spending.
+
+Generate weekly and monthly financial reports.
+
+Example:
+
+"Your restaurant spending increased by 28% compared with last month. Reducing it by Rs. 2,000 could improve your monthly savings."
+
+All percentages and monetary values must be calculated using actual transaction data.
+
+AI should explain the reasons behind recommendations and identify the transactions supporting its observations.
+
+Never shame, blame or judge users for their spending.
+
+### MODULE K: AI FINANCIAL ASSISTANT
+
+Create an interactive conversational financial assistant.
+
+Users should be able to ask questions in English, Urdu or Roman Urdu.
+
+Example questions:
+
+- Can I afford to buy a mobile phone worth Rs. 45,000?
+- How much can I spend on groceries this week?
+- Why did my expenses increase this month?
+- How much money should I save every month?
+- Will my salary last until the end of the month?
+- Which expenses should I reduce?
+- How much did I spend on petrol?
+- How much money did I spend on my children last month?
+- Can I afford a family dinner this weekend?
+- How can I save Rs. 100,000 in six months?
+
+The assistant must access only the authenticated user's authorized financial data.
+
+The assistant should:
+1. Understand the user's question.
+2. Identify the relevant financial records.
+3. Retrieve verified figures from the database.
+4. Call the appropriate financial calculation functions.
+5. Generate a clear and understandable answer.
+6. Provide practical recommendations.
+7. Explain any assumptions or missing information.
+
+The AI assistant must never fabricate financial information.
+
+Do not present the AI as a licensed financial advisor. Do not provide investment, tax, lending or legal advice beyond clearly supported general educational information.
+
+### MODULE L: SAVINGS GOALS
+
+Allow users to create financial goals.
+
+Examples:
+- Emergency fund.
+- New mobile phone.
+- Home appliances.
+- Children's education.
+- Family holiday.
+- Vehicle purchase.
+- House deposit.
+- Wedding expenses.
+- Personal savings.
+
+Goal fields:
+- Goal name.
+- Target amount in PKR.
+- Current saved amount.
+- Target date.
+- Monthly contribution.
+- Priority.
+- Linked account or savings record.
+
+Features:
+- Goal progress.
+- Monthly savings plan.
+- Weekly contribution recommendation.
+- Completion forecast.
+- Goal reminders.
+- Multiple savings goals.
+
+Display progress through attractive visual indicators.
+
+### MODULE M: FAMILY AND HOUSEHOLD MANAGEMENT
+
+Allow users to create a household.
+
+Features:
+- Household owner.
+- Invite family members.
+- Assign family roles.
+- Shared household expenses.
+- Shared budgets.
+- Family savings goals.
+- Individual spending visibility.
+- Shared bills.
+- Household financial reports.
+
+Permission levels:
+- Owner.
+- Administrator.
+- Member.
+- Viewer.
+
+Provide clear consent and visibility controls.
+
+A family member's private financial data must not be exposed to other members without their permission.
+
+### MODULE N: FINANCIAL REPORTS AND ANALYTICS
+
+Create detailed financial reporting.
+
+Reports:
+- Daily spending.
+- Weekly spending.
+- Monthly income and expenses.
+- Category analysis.
+- Household expenses.
+- Savings progress.
+- Budget performance.
+- Recurring expenses.
+- Income versus expenditure.
+- Monthly cash-flow statement.
+
+Provide:
+- Charts.
+- Tables.
+- Comparison reports.
+- Date filters.
+- PDF export.
+- CSV export.
+
+Every report must be generated from actual recorded transactions.
+
+### MODULE O: SMART NOTIFICATIONS
+
+Build an intelligent notification engine.
+
+Notifications should include:
+- Upcoming bill reminders.
+- Budget threshold alerts.
+- Overspending warnings.
+- Payday reminders.
+- Low balance alerts.
+- Savings goal reminders.
+- Unusual spending notifications.
+- Weekly financial summaries.
+- Monthly financial reports.
+
+Allow users to control notification frequency and preferences.
+
+Avoid excessive notifications.
+
+## 6. HOME SCREEN AND NAVIGATION
+
+Create a modern, premium-quality mobile interface.
+
+Bottom navigation:
+
+1. Home
+2. Transactions
+3. Budgets
+4. AI Assistant
+5. Profile
+
+Additional modules should be accessible through clear menus.
+
+Dashboard layout:
+
+Top:
+- Greeting.
+- Profile icon.
+- Notification icon.
+
+Financial summary:
+- Available balance.
+- Monthly income.
+- Monthly expenses.
+
+Primary intelligence card:
+- Safe-to-Spend Today.
+- Payday countdown.
+- Cash-flow warning.
+
+Additional cards:
+- Upcoming bills.
+- Budget progress.
+- Savings goals.
+- Spending breakdown.
+- AI recommendations.
+
+Provide a floating quick-add button for adding income or expenses.
+
+Use a clean, modern fintech design with:
+- Deep navy.
+- Emerald green.
+- White.
+- Light grey.
+- Subtle gradients.
+- Rounded cards.
+- Readable typography.
+- Clear financial charts.
+
+Design mobile-first, responsive layouts for Android, iOS and web administration.
+
+Provide both light and dark modes.
+
+The application must be simple enough for non-technical users.
+
+## 7. DATABASE ARCHITECTURE
+
+Use a secure relational database, preferably PostgreSQL through Supabase.
+
+Create normalized database tables for:
+
+1. users
+2. user_profiles
+3. households
+4. household_members
+5. financial_accounts
+6. income_transactions
+7. expense_transactions
+8. transaction_categories
+9. payment_methods
+10. budgets
+11. budget_categories
+12. bills
+13. recurring_transactions
+14. savings_goals
+15. savings_contributions
+16. financial_forecasts
+17. AI_insights
+18. notifications
+19. receipt_attachments
+20. subscription_plans
+21. user_subscriptions
+22. audit_logs
+23. user_preferences
+
+All monetary values must use precise decimal or integer minor-unit storage. Do not use floating-point arithmetic for financial calculations.
+
+Use PKR as a fixed application currency.
+
+Include:
+- Unique IDs.
+- User ownership.
+- Household relationships.
+- Created and updated timestamps.
+- Soft deletion where appropriate.
+- Transaction status.
+- Appropriate indexes.
+- Referential integrity.
+
+Implement strict Row Level Security (RLS) so users can only access records they are authorized to view.
+
+## 8. FINANCIAL ENGINE AND CALCULATION RULES
+
+Create a dedicated backend financial calculation service.
+
+The following rules are mandatory:
+
+- Income and expenses must be separate transaction types.
+- Transfers between a user's own accounts must not be counted as income or expenses.
+- Credit card purchases and repayments must not be double-counted.
+- Expected income must not be treated as available cash.
+- Paid bills must not remain reserved as upcoming bills.
+- Cancelled and deleted transactions must not affect balances.
+- Duplicate receipt submissions must be detected where possible.
+- All calculations must use the user's confirmed transaction records.
+- Financial summaries must update consistently after transaction changes.
+- Maintain transaction history and auditability.
+
+Create automated tests for all calculation functions, including edge cases.
+
+## 9. AI ARCHITECTURE
+
+Use AI for:
+- Receipt understanding.
+- Transaction categorization.
+- Natural language questions.
+- Financial pattern recognition.
+- Spending explanations.
+- Personalized recommendations.
+- Urdu and Roman Urdu interpretation.
+
+Use deterministic backend functions for:
+- Account balances.
+- Income totals.
+- Expense totals.
+- Budget utilization.
+- Safe-to-spend calculations.
+- Payday forecasts.
+- Savings progress.
+- Financial reports.
+
+Recommended architecture:
+
+User Input
+→ Authentication
+→ Transaction Processing
+→ Database
+→ Financial Calculation Engine
+→ AI Analysis Layer
+→ Verified Financial Insights
+→ Dashboard and Notifications
+
+The AI must never have unrestricted database access.
+
+Use controlled server-side functions and authorized data retrieval.
+
+Do not expose API keys in frontend code.
+
+Implement AI usage limits and cost controls.
+
+## 10. SECURITY AND PRIVACY
+
+Financial data is sensitive.
+
+Implement:
+- Secure authentication.
+- Encrypted data transmission.
+- Secure storage of sensitive information.
+- Database access policies.
+- Role-based access.
+- Session management.
+- Audit logs.
+- Rate limiting.
+- Secure file uploads.
+- Input validation.
+- Protection against common web and API attacks.
+- Account deletion.
+- Data export.
+- Consent management.
+- Privacy policy and terms of service.
+
+Never request or store users' bank passwords, ATM PINs, card CVVs or OTPs.
+
+Do not sell users' personal transaction data.
+
+Do not share financial information with third parties without appropriate consent and a lawful basis.
+
+Follow applicable Pakistani privacy, consumer protection and financial regulations. Obtain appropriate legal and compliance review before launch.
+
+## 11. ADMINISTRATOR PANEL
+
+Develop a separate secure web-based admin dashboard.
+
+Admin features:
+- Total registered users.
+- Active users.
+- New registrations.
+- Subscription statistics.
+- Premium users.
+- Revenue reports.
+- User support management.
+- Subscription management.
+- AI usage monitoring.
+- System health.
+- Error monitoring.
+- Feature management.
+- Notification management.
+- User feedback.
+- Audit logs.
+
+Administrators must not have unrestricted access to users' private financial transactions.
+
+Implement least-privilege administrative permissions.
+
+## 12. MONETIZATION
+
+Build a freemium subscription model.
+
+FREE PLAN:
+- Manual income and expense entry.
+- Basic dashboard.
+- Basic monthly reports.
+- Limited budgets.
+- One savings goal.
+
+PREMIUM PLAN:
+Suggested price: Rs. 499 per month.
+- AI financial assistant.
+- Safe-to-Spend calculator.
+- Payday prediction.
+- AI receipt scanning.
+- Advanced spending analytics.
+- Unlimited budgets.
+- Multiple savings goals.
+- Exportable reports.
+
+FAMILY PLAN:
+Suggested price: Rs. 899 per month.
+- All Premium features.
+- Household management.
+- Shared budgets.
+- Family savings goals.
+- Multiple household members.
+- Shared bill management.
+
+Allow annual subscription discounts.
+
+Provide a free trial only if commercially viable.
+
+Build subscription management, upgrade, downgrade, cancellation and renewal workflows.
+
+Use a supported payment gateway for Pakistan after reviewing merchant eligibility, settlement arrangements and recurring payment support.
+
+Do not assume that every gateway supports automatic subscription renewals.
+
+Support a manual subscription administration process as a fallback during the initial launch.
+
+## 13. TECHNOLOGY STACK
+
+Choose a reliable, cost-conscious architecture.
+
+Preferred options:
+
+Frontend:
+- Flutter / FlutterFlow for Android and iOS.
+- Responsive web application for administration.
+
+Backend:
+- Supabase.
+- PostgreSQL.
+- Secure server-side functions.
+
+AI:
+- Google Gemini API or another suitable model.
+- Structured outputs for receipt extraction and financial insights.
+- Server-side prompt management.
+
+Authentication:
+- Supabase Auth or equivalent.
+
+Storage:
+- Secure cloud storage for receipts.
+
+Analytics:
+- Privacy-conscious product analytics.
+
+Notifications:
+- Firebase Cloud Messaging or an equivalent supported service.
+
+Payments:
+- A Pakistan-supported payment gateway selected after technical and commercial verification.
+
+The architecture must be modular so that components can be replaced without rebuilding the entire application.
+
+## 14. PERFORMANCE AND QUALITY REQUIREMENTS
+
+The application must:
+- Be mobile-first.
+- Load dashboards quickly.
+- Support weak and unstable internet connections.
+- Handle temporary offline transaction entry.
+- Synchronize transactions safely when connectivity returns.
+- Prevent duplicate transaction submissions.
+- Use pagination for transaction history.
+- Support database backups.
+- Include error monitoring.
+- Include automated tests.
+- Provide accessible interface elements.
+- Maintain consistent PKR formatting.
+- Scale as registered users increase.
+
+## 15. DEVELOPMENT PHASES
+
+PHASE 1: MVP
+- Registration.
+- User profiles.
+- Income management.
+- Expense management.
+- Categories.
+- Financial dashboard.
+- Monthly budgets.
+- Bill reminders.
+- Safe-to-Spend calculator.
+- Payday countdown.
+
+PHASE 2: AI INTELLIGENCE
+- Receipt scanner.
+- AI categorization.
+- AI financial assistant.
+- Spending analysis.
+- Payday survival forecast.
+- Savings recommendations.
+
+PHASE 3: HOUSEHOLD MANAGEMENT
+- Family accounts.
+- Shared budgets.
+- Shared expenses.
+- Family savings goals.
+- Advanced reports.
+
+PHASE 4: COMMERCIAL LAUNCH
+- Free and Premium plans.
+- Payment integration.
+- Admin dashboard.
+- App publishing.
+- Analytics.
+- Customer support.
+
+Do not attempt to develop every feature in one untested generation.
+
+Build the application incrementally, test each module and preserve working functionality when implementing subsequent modules.
+
+## 16. ACCEPTANCE CRITERIA
+
+The project is not complete until:
+
+1. A user can register and securely log in.
+2. A user can record income and expenses in PKR.
+3. The dashboard accurately calculates balances.
+4. A user can create monthly and category budgets.
+5. Safe-to-Spend calculations are accurate and explainable.
+6. The payday forecast identifies potential cash shortages.
+7. A user can manage upcoming bills.
+8. Receipt scanning extracts information into an editable draft.
+9. The AI assistant answers using verified user financial records.
+10. Savings goals calculate progress correctly.
+11. Family access permissions work correctly.
+12. Reports can be generated and exported.
+13. Database access is protected by RLS.
+14. The application works on supported mobile devices.
+15. Users can export and delete their data.
+16. No financial transaction is duplicated or double-counted.
+17. All monetary records and displays use PKR.
+
+## 17. FINAL BUILD INSTRUCTIONS
+
+First, prepare the complete application architecture and development plan.
+
+Then create:
+1. Product requirements document.
+2. Application sitemap.
+3. Screen-by-screen UI specification.
+4. Database schema.
+5. Backend API specification.
+6. Financial calculation specifications.
+7. AI prompt architecture.
+8. Security and permissions model.
+9. Subscription and payment workflow.
+10. Testing strategy.
+
+After the architecture is defined, build the application module by module.
+
+Create a fully functional application, not just a visual prototype.
+
+Do not use fake dashboards, hardcoded balances or simulated financial results in production functionality.
+
+Use sample data only in a clearly identified demonstration environment.
+
+When a third-party integration requires credentials, ask for the credentials securely through the appropriate configuration mechanism. Never invent API keys or claim that an integration is operational before testing it.
+
+Prioritize accuracy, security, simplicity and genuine financial value over decorative features.
+
+The final product should feel like a personal financial assistant that understands the everyday money-management challenges of people living in Pakistan.

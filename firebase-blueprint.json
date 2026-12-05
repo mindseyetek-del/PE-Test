@@ -1,0 +1,325 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Personal profile, financial configuration, and localization preferences for SpendWise Pakistan.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User full name." },
+        "email": { "type": "string", "description": "User email address." },
+        "phoneNumber": { "type": "string", "description": "Pakistani mobile number (+92...)." },
+        "householdStatus": {
+          "type": "string",
+          "enum": ["INDIVIDUAL", "COUPLE", "FAMILY", "JOINT_FAMILY"]
+        },
+        "employmentType": {
+          "type": "string",
+          "enum": ["SALARIED", "BUSINESS", "FREELANCER", "HOMEMAKER", "STUDENT", "RETIRED"]
+        },
+        "incomeFrequency": {
+          "type": "string",
+          "enum": ["MONTHLY", "BIWEEKLY", "WEEKLY", "IRREGULAR"]
+        },
+        "salaryDay": { "type": "integer", "description": "Expected salary day of month (1-31)." },
+        "householdSize": { "type": "integer", "description": "Number of household members." },
+        "emergencyBufferPkr": { "type": "integer", "description": "Emergency reserve in whole PKR." },
+        "preferredLanguage": { "type": "string", "enum": ["EN", "UR"] },
+        "notificationsEnabled": { "type": "boolean" },
+        "billRemindersEnabled": { "type": "boolean" },
+        "budgetAlertsEnabled": { "type": "boolean" },
+        "onboardingCompleted": { "type": "boolean" },
+        "activeHouseholdId": { "type": "string", "description": "Active family household document ID." },
+        "planTier": { "type": "string", "enum": ["FREE", "PREMIUM", "FAMILY"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "householdStatus",
+        "employmentType",
+        "incomeFrequency",
+        "salaryDay",
+        "householdSize",
+        "emergencyBufferPkr",
+        "preferredLanguage",
+        "notificationsEnabled",
+        "billRemindersEnabled",
+        "budgetAlertsEnabled",
+        "onboardingCompleted",
+        "planTier",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FinancialAccount": {
+      "title": "FinancialAccount",
+      "description": "User cash wallet, bank account, JazzCash, Easypaisa, or credit card in PKR.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "accountType": {
+          "type": "string",
+          "enum": ["CASH", "BANK", "JAZZCASH", "EASYPAISA", "RAAST_WALLET", "CREDIT_CARD", "SAVINGS"]
+        },
+        "balancePkr": { "type": "integer" },
+        "includedInSafeToSpend": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "accountType", "balancePkr", "includedInSafeToSpend", "createdAt", "updatedAt"]
+    },
+    "MoneyTransaction": {
+      "title": "MoneyTransaction",
+      "description": "Income, expense, or internal account transfer recorded strictly in PKR.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["INCOME", "EXPENSE", "TRANSFER"] },
+        "title": { "type": "string" },
+        "amountPkr": { "type": "integer" },
+        "categoryGroup": { "type": "string" },
+        "category": { "type": "string" },
+        "subcategory": { "type": "string" },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["CASH", "BANK_TRANSFER", "DEBIT_CARD", "CREDIT_CARD", "JAZZCASH", "EASYPAISA", "RAAST", "OTHER"]
+        },
+        "accountId": { "type": "string" },
+        "toAccountId": { "type": "string" },
+        "merchant": { "type": "string" },
+        "notes": { "type": "string" },
+        "dateEpochMs": { "type": "integer" },
+        "status": {
+          "type": "string",
+          "enum": ["RECEIVED", "EXPECTED", "OVERDUE", "CONFIRMED", "CANCELLED"]
+        },
+        "essential": { "type": "boolean" },
+        "recurring": { "type": "boolean" },
+        "creditCardRepayment": { "type": "boolean" },
+        "receiptSignature": { "type": "string" },
+        "householdId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "type",
+        "title",
+        "amountPkr",
+        "categoryGroup",
+        "category",
+        "paymentMethod",
+        "accountId",
+        "dateEpochMs",
+        "status",
+        "essential",
+        "recurring",
+        "creditCardRepayment",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Budget": {
+      "title": "Budget",
+      "description": "Monthly, weekly, or custom category budget in PKR.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "period": { "type": "string", "enum": ["MONTHLY", "WEEKLY", "CUSTOM"] },
+        "limitPkr": { "type": "integer" },
+        "alertThresholdPct": { "type": "integer" },
+        "carryForward": { "type": "boolean" },
+        "householdId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "category", "period", "limitPkr", "alertThresholdPct", "carryForward", "createdAt", "updatedAt"]
+    },
+    "Bill": {
+      "title": "Bill",
+      "description": "Upcoming or recurring Pakistani utility, rent, school fee, or loan bill in PKR.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "expectedAmountPkr": { "type": "integer" },
+        "actualPaidPkr": { "type": "integer" },
+        "dueDayOfMonth": { "type": "integer" },
+        "dueDateEpochMs": { "type": "integer" },
+        "frequency": { "type": "string", "enum": ["MONTHLY", "QUARTERLY", "YEARLY", "ONE_TIME"] },
+        "paymentStatus": { "type": "string", "enum": ["UPCOMING", "PAID", "OVERDUE"] },
+        "reminderDaysBefore": { "type": "integer" },
+        "accountId": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "title",
+        "category",
+        "expectedAmountPkr",
+        "actualPaidPkr",
+        "dueDayOfMonth",
+        "dueDateEpochMs",
+        "frequency",
+        "paymentStatus",
+        "reminderDaysBefore",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "Personal or family financial savings goal in PKR.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "targetAmountPkr": { "type": "integer" },
+        "savedAmountPkr": { "type": "integer" },
+        "monthlyContributionPkr": { "type": "integer" },
+        "targetDateEpochMs": { "type": "integer" },
+        "priority": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] },
+        "linkedAccountId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "title",
+        "targetAmountPkr",
+        "savedAmountPkr",
+        "monthlyContributionPkr",
+        "targetDateEpochMs",
+        "priority",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AiChatMessage": {
+      "title": "AiChatMessage",
+      "description": "Persisted conversational turn with SpendWise AI Financial Assistant.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["USER", "ASSISTANT"] },
+        "content": { "type": "string" },
+        "languageHint": { "type": "string", "enum": ["EN", "UR", "ROMAN_UR"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "content", "languageHint", "createdAt", "updatedAt"]
+    },
+    "Household": {
+      "title": "Household",
+      "description": "Shared family household with role-based permissions.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "inviteCode": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "memberRoles": { "type": "object" },
+        "memberNames": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "ownerId", "inviteCode", "memberUids", "memberRoles", "memberNames", "createdAt", "updatedAt"]
+    },
+    "HouseholdInvite": {
+      "title": "HouseholdInvite",
+      "description": "Invite lookup document mapping an invite code to a household ID without exposing household lists.",
+      "type": "object",
+      "properties": {
+        "householdId": { "type": "string" },
+        "householdName": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["householdId", "householdName", "ownerId", "createdAt"]
+    },
+    "SharedHouseholdItem": {
+      "title": "SharedHouseholdItem",
+      "description": "Explicitly shared household expense, budget, bill, or family savings goal in PKR.",
+      "type": "object",
+      "properties": {
+        "householdId": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdByName": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["EXPENSE", "BUDGET", "BILL", "GOAL"] },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "amountPkr": { "type": "integer" },
+        "targetAmountPkr": { "type": "integer" },
+        "paid": { "type": "boolean" },
+        "memberUids": { "type": "array" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "householdId",
+        "createdByUid",
+        "createdByName",
+        "itemType",
+        "title",
+        "category",
+        "amountPkr",
+        "targetAmountPkr",
+        "paid",
+        "memberUids",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile and financial settings."
+    },
+    "/users/{userId}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/FinancialAccount" },
+      "description": "User PKR wallets and bank/mobile money accounts."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/MoneyTransaction" },
+      "description": "User income, expense, and internal transfer ledger."
+    },
+    "/users/{userId}/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/Budget" },
+      "description": "User monthly/weekly/category PKR budgets."
+    },
+    "/users/{userId}/bills/{billId}": {
+      "schema": { "$ref": "#/entities/Bill" },
+      "description": "User upcoming and recurring PKR bills."
+    },
+    "/users/{userId}/savings_goals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoal" },
+      "description": "User savings goals and contributions in PKR."
+    },
+    "/users/{userId}/ai_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/AiChatMessage" },
+      "description": "User conversational history with SpendWise AI Financial Assistant."
+    },
+    "/households/{householdId}": {
+      "schema": { "$ref": "#/entities/Household" },
+      "description": "Shared family household metadata and member permissions."
+    },
+    "/household_invites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/HouseholdInvite" },
+      "description": "Invite lookup records for joining a household."
+    },
+    "/households/{householdId}/shared_items/{itemId}": {
+      "schema": { "$ref": "#/entities/SharedHouseholdItem" },
+      "description": "Shared household expenses, budgets, bills, and family savings goals."
+    }
+  }
+}
